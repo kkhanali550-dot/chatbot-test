@@ -1,244 +1,44 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fa" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Colourful Website</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
-
-        body {
-            min-height: 100vh;
-            background: linear-gradient(135deg, #ff00cc, #3333ff, #00ccff, #00ff99);
-            background-size: 400% 400%;
-            animation: gradient 10s ease infinite;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            color: white;
-            position: relative;
-        }
-
-        @keyframes gradient {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-
-        #settings-btn {
-            position: absolute;
-            top: 20px;
-            right: 20px;
-            background: rgba(255, 255, 255, 0.2);
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            color: white;
-            padding: 10px 15px;
-            border-radius: 50%;
-            cursor: pointer;
-            font-size: 20px;
-            transition: 0.3s;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        #settings-btn:hover {
-            background: rgba(255, 255, 255, 0.4);
-            transform: rotate(45deg);
-        }
-
-        #settings-modal {
-            display: none;
-            position: absolute;
-            top: 70px;
-            right: 20px;
-            background: rgba(20, 20, 40, 0.85);
-            backdrop-filter: blur(15px);
-            padding: 20px;
-            border-radius: 15px;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            width: 250px;
-            box-shadow: 0 8px 32px rgba(0,0,0,0.5);
-            z-index: 10;
-        }
-
-        #settings-modal h3 {
-            margin-bottom: 15px;
-            font-size: 16px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-            padding-bottom: 8px;
-        }
-
-        .setting-item {
-            margin-bottom: 10px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .setting-item label {
-            font-size: 14px;
-        }
-
-        .container {
-            text-align: center;
-            padding: 50px;
-            width: 85%;
-            max-width: 700px;
-            background: rgba(255, 255, 255, 0.15);
-            backdrop-filter: blur(12px);
-            border-radius: 25px;
-            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
-        }
-
-        h1 {
-            font-size: 45px;
-            margin-bottom: 20px;
-        }
-
-        p {
-            font-size: 18px;
-            margin-bottom: 30px;
-            line-height: 1.6;
-        }
-
-        button.action-btn {
-            padding: 15px 35px;
-            border: none;
-            border-radius: 30px;
-            background: white;
-            color: #3333ff;
-            font-size: 18px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: 0.3s;
-        }
-
-        button.action-btn:hover {
-            background: #ff00cc;
-            color: white;
-            transform: scale(1.1);
-        }
-
-        footer {
-            margin-top: 30px;
-            font-size: 14px;
-        }
-    </style>
+<style>
+  :root { --bg-color: #f4f4f9; --text-color: #333; }
+  body { background-color: var(--bg-color); color: var(--text-color); font-family: sans-serif; transition: 0.3s; margin: 0; }
+  .navbar { background: #333; color: white; padding: 1rem; position: relative; }
+  .dropdown { display: inline-block; cursor: pointer; }
+  .dropdown-content { display: none; position: absolute; background: white; color: #333; min-width: 154px; box-shadow: 0px 8px 16px rgba(0,0,0,0.2); }
+  .dropdown:hover .dropdown-content, .dropdown.active .dropdown-content { display: block; }
+  .dropdown-content a { color: black; padding: 12px 16px; display: block; text-decoration: none; }
+  .settings { padding: 2rem; }
+  button { padding: 0.5rem 1rem; cursor: pointer; }
+</style>
 </head>
 <body>
 
-    <button id="settings-btn" title="Settings">⚙️</button>
-
-    <div id="settings-modal">
-        <h3>Settings</h3>
-        <div class="setting-item">
-            <label for="sound-toggle">Sound Effects</label>
-            <input type="checkbox" id="sound-toggle">
-        </div>
-        <div class="setting-item">
-            <label for="theme-speed">Animation Speed</label>
-            <select id="theme-speed">
-                <option value="slow">Slow</option>
-                <option value="normal">Normal</option>
-                <option value="fast">Fast</option>
-            </select>
-        </div>
+<div class="navbar">
+  <div class="dropdown" onclick="this.classList.toggle('active')">
+    <span>منوی کشویی ▼</span>
+    <div class="dropdown-content">
+      <a href="#">گزینه ۱</a>
+      <a href="#">گزینه ۲</a>
+      <a href="#">گزینه ۳</a>
     </div>
+  </div>
+</div>
 
-    <div class="container">
-        <h1>🌈 Welcome to My Website!</h1>
-        <p>
-            Hello Everyone! 👋<br>
-            Welcome to my colourful website.
-            Explore, enjoy and have fun!
-        </p>
+<div class="settings">
+  <h3>تنظیمات پویا</h3>
+  <button onclick="changeColor('#f4f4f9', '#333')">تم روشن</button>
+  <button onclick="changeColor('#2c3e50', '#ecf0f1')">تم تیره</button>
+  <button onclick="changeColor('#f1c40f', '#2c3e50')">تم زرد</button>
+</div>
 
-        <button class="action-btn" onclick="showMessage()">
-            Click Me!
-        </button>
+<script>
+  function changeColor(bg, text) {
+    document.documentElement.style.setProperty('--bg-color', bg);
+    document.documentElement.style.setProperty('--text-color', text);
+  }
+</script>
 
-        <footer>
-            © 2026 My Colourful Website | All Rights Reserved
-        </footer>
-    </div>
-
-    <script>
-        const settingsBtn = document.getElementById('settings-btn');
-        const settingsModal = document.getElementById('settings-modal');
-
-        settingsBtn.addEventListener('click', () => {
-            settingsModal.style.display = settingsModal.style.display === 'block' ? 'none' : 'block';
-        });
-
-        window.addEventListener('click', (event) => {
-            if (!settingsBtn.contains(event.target) && !settingsModal.contains(event.target)) {
-                settingsModal.style.display = 'none';
-            }
-        });
-
-        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-
-        function playBeep() {
-            if (localStorage.getItem('soundEnabled') === 'true') {
-                const osc = audioCtx.createOscillator();
-                const gain = audioCtx.createGain();
-                osc.connect(gain);
-                gain.connect(audioCtx.destination);
-                osc.frequency.value = 800;
-                gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
-                osc.start();
-                osc.stop(audioCtx.currentTime + 0.1);
-            }
-        }
-
-        const soundToggle = document.getElementById('sound-toggle');
-        const themeSpeed = document.getElementById('theme-speed');
-
-        window.addEventListener('load', () => {
-            if (localStorage.getItem('soundEnabled') !== null) {
-                soundToggle.checked = localStorage.getItem('soundEnabled') === 'true';
-            }
-            if (localStorage.getItem('themeSpeed') !== null) {
-                themeSpeed.value = localStorage.getItem('themeSpeed');
-                applySpeed(themeSpeed.value);
-            }
-        });
-
-        soundToggle.addEventListener('change', () => {
-            localStorage.setItem('soundEnabled', soundToggle.checked);
-            playBeep();
-        });
-
-        themeSpeed.addEventListener('change', () => {
-            localStorage.setItem('themeSpeed', themeSpeed.value);
-            applySpeed(themeSpeed.value);
-        });
-
-        function applySpeed(speed) {
-            const body = document.body;
-            switch(speed) {
-                case 'slow':
-                    body.style.animationDuration = '15s';
-                    break;
-                case 'normal':
-                    body.style.animationDuration = '10s';
-                    break;
-                case 'fast':
-                    body.style.animationDuration = '5s';
-                    break;
-            }
-        }
-
-        function showMessage() {
-            playBeep();
-            alert("🎉 Thank you for visiting my website!");
-        }
-    </script>
 </body>
 </html>

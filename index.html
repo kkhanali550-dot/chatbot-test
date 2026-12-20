@@ -1,43 +1,773 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>پنل مدیریت حرفه‌ای</title>
+
 <style>
-  :root { --bg-color: #f4f4f9; --text-color: #333; }
-  body { background-color: var(--bg-color); color: var(--text-color); font-family: sans-serif; transition: 0.3s; margin: 0; }
-  .navbar { background: #333; color: white; padding: 1rem; position: relative; }
-  .dropdown { display: inline-block; cursor: pointer; }
-  .dropdown-content { display: none; position: absolute; background: white; color: #333; min-width: 154px; box-shadow: 0px 8px 16px rgba(0,0,0,0.2); }
-  .dropdown:hover .dropdown-content, .dropdown.active .dropdown-content { display: block; }
-  .dropdown-content a { color: black; padding: 12px 16px; display: block; text-decoration: none; }
-  .settings { padding: 2rem; }
-  button { padding: 0.5rem 1rem; cursor: pointer; }
+:root {
+    --bg:#f1f3f8;
+    --card:#ffffff;
+    --text:#202637;
+    --primary:#635bdb;
+    --sidebar:#171c32;
+    --border:#e5e7ef;
+}
+
+* {
+    box-sizing:border-box;
+}
+
+body {
+    margin:0;
+    font-family:Tahoma,Arial;
+    background:var(--bg);
+    color:var(--text);
+}
+
+body.dark {
+    --bg:#111827;
+    --card:#1f2937;
+    --text:#f9fafb;
+    --border:#374151;
+}
+
+.layout {
+    display:flex;
+    min-height:100vh;
+}
+
+.sidebar {
+    width:260px;
+    background:var(--sidebar);
+    color:white;
+    padding:20px;
+    position:fixed;
+    right:0;
+    top:0;
+    bottom:0;
+    overflow-y:auto;
+    z-index:10;
+}
+
+.logo {
+    font-size:21px;
+    font-weight:bold;
+    padding:15px 5px 25px;
+    text-align:center;
+}
+
+.menu-title {
+    color:#8992ad;
+    font-size:12px;
+    margin:22px 8px 10px;
+}
+
+.menu button {
+    display:block;
+    width:100%;
+    padding:12px;
+    margin:4px 0;
+    color:#dce1f0;
+    background:transparent;
+    border:0;
+    text-align:right;
+    border-radius:7px;
+    cursor:pointer;
+    font-family:inherit;
+    font-size:14px;
+}
+
+.menu button:hover,
+.menu button.active {
+    background:var(--primary);
+    color:white;
+}
+
+.main {
+    margin-right:260px;
+    width:calc(100% - 260px);
+    padding:22px;
+}
+
+.topbar {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    flex-wrap:wrap;
+    margin-bottom:25px;
+}
+
+.search {
+    padding:12px;
+    width:280px;
+    max-width:100%;
+    border:1px solid var(--border);
+    border-radius:8px;
+    background:var(--card);
+    color:var(--text);
+}
+
+.top-actions {
+    display:flex;
+    gap:10px;
+}
+
+.btn {
+    background:var(--primary);
+    color:white;
+    padding:11px 16px;
+    border:0;
+    border-radius:7px;
+    cursor:pointer;
+    font-family:inherit;
+}
+
+.page-title {
+    margin-bottom:20px;
+}
+
+.stats {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:18px;
+}
+
+.card {
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:20px;
+    margin-bottom:18px;
+}
+
+.stat-number {
+    font-size:27px;
+    font-weight:bold;
+    margin:12px 0;
+    color:var(--primary);
+}
+
+.content-grid {
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:18px;
+    margin-top:20px;
+}
+
+table {
+    width:100%;
+    border-collapse:collapse;
+}
+
+th,td {
+    padding:13px;
+    border-bottom:1px solid var(--border);
+    text-align:right;
+    font-size:13px;
+}
+
+th {
+    color:var(--primary);
+}
+
+.panel-section {
+    display:none;
+}
+
+.panel-section.active {
+    display:block;
+}
+
+.tabs {
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    margin-bottom:18px;
+}
+
+.tab {
+    padding:10px 15px;
+    background:var(--card);
+    border:1px solid var(--border);
+    color:var(--text);
+    cursor:pointer;
+    border-radius:7px;
+}
+
+.tab.active {
+    background:var(--primary);
+    color:white;
+}
+
+input,select,textarea {
+    padding:11px;
+    border:1px solid var(--border);
+    border-radius:7px;
+    background:var(--card);
+    color:var(--text);
+    font-family:inherit;
+    max-width:100%;
+}
+
+.form-group {
+    margin-bottom:15px;
+}
+
+.form-group label {
+    display:block;
+    margin-bottom:8px;
+}
+
+.form-group input,
+.form-group textarea {
+    width:100%;
+}
+
+.actions {
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+}
+
+.danger {
+    background:#e74c3c;
+}
+
+.success {
+    background:#16a085;
+}
+
+.notice {
+    padding:12px;
+    border-radius:7px;
+    background:#e8e7ff;
+    color:#4038a5;
+    margin-bottom:12px;
+}
+
+.mobile-menu {
+    display:none;
+}
+
+@media(max-width:850px) {
+    .sidebar {
+        transform:translateX(100%);
+        transition:.3s;
+    }
+
+    .sidebar.open {
+        transform:translateX(0);
+    }
+
+    .main {
+        margin-right:0;
+        width:100%;
+        padding:15px;
+    }
+
+    .mobile-menu {
+        display:block;
+    }
+
+    .content-grid {
+        grid-template-columns:1fr;
+    }
+
+    .table-wrap {
+        overflow-x:auto;
+    }
+}
 </style>
 </head>
+
 <body>
 
-<div class="navbar">
-  <div class="dropdown" onclick="this.classList.toggle('active')">
-    <span>منوی کشویی ▼</span>
-    <div class="dropdown-content">
-      <a href="#">گزینه ۱</a>
-      <a href="#">گزینه ۲</a>
-      <a href="#">گزینه ۳</a>
-    </div>
-  </div>
+<div class="layout">
+
+<aside class="sidebar" id="sidebar">
+
+<div class="logo">⚡ مدیریت هوشمند</div>
+
+<div class="menu">
+
+<div class="menu-title">بخش اصلی</div>
+
+<button class="active" onclick="showPage('dashboard',this)">🏠 داشبورد</button>
+<button onclick="showPage('users',this)">👥 مدیریت کاربران</button>
+<button onclick="showPage('products',this)">📦 محصولات</button>
+<button onclick="showPage('orders',this)">🛒 سفارشات</button>
+<button onclick="showPage('payments',this)">💳 پرداخت‌ها</button>
+
+<div class="menu-title">مدیریت محتوا</div>
+
+<button onclick="showPage('articles',this)">📝 مقالات</button>
+<button onclick="showPage('categories',this)">📂 دسته‌بندی‌ها</button>
+<button onclick="showPage('comments',this)">💬 نظرات</button>
+<button onclick="showPage('gallery',this)">🖼️ گالری تصاویر</button>
+<button onclick="showPage('files',this)">📁 مدیریت فایل‌ها</button>
+
+<div class="menu-title">ابزارها</div>
+
+<button onclick="showPage('messages',this)">✉️ پیام‌ها</button>
+<button onclick="showPage('notifications',this)">🔔 اعلان‌ها</button>
+<button onclick="showPage('calendar',this)">📅 تقویم</button>
+<button onclick="showPage('notes',this)">📒 یادداشت‌ها</button>
+<button onclick="showPage('calculator',this)">🧮 ماشین حساب</button>
+
+<div class="menu-title">سیستم</div>
+
+<button onclick="showPage('reports',this)">📊 گزارش‌ها</button>
+<button onclick="showPage('permissions',this)">🔐 دسترسی‌ها</button>
+<button onclick="showPage('security',this)">🛡️ امنیت</button>
+<button onclick="showPage('settings',this)">⚙️ تنظیمات</button>
+<button onclick="showPage('profile',this)">👤 پروفایل</button>
+
+</div>
+</aside>
+
+<main class="main">
+
+<header class="topbar">
+
+<div class="top-actions">
+<button class="btn mobile-menu" onclick="toggleMenu()">☰</button>
+<strong>پنل مدیریت</strong>
 </div>
 
-<div class="settings">
-  <h3>تنظیمات پویا</h3>
-  <button onclick="changeColor('#f4f4f9', '#333')">تم روشن</button>
-  <button onclick="changeColor('#2c3e50', '#ecf0f1')">تم تیره</button>
-  <button onclick="changeColor('#f1c40f', '#2c3e50')">تم زرد</button>
+<input class="search" id="search" placeholder="جستجو در بخش‌ها..." oninput="searchPage()">
+
+<div class="top-actions">
+<button class="btn" onclick="toggleDark()">🌙 تغییر پوسته</button>
+<button class="btn" onclick="notify('به پنل مدیریت خوش آمدید')">🔔 اعلان</button>
+</div>
+
+</header>
+
+<!-- داشبورد -->
+
+<section id="dashboard" class="panel-section active">
+
+<h2 class="page-title">داشبورد مدیریت</h2>
+
+<div class="stats">
+
+<div class="card">
+👥 تعداد کاربران
+<div class="stat-number" id="userCount">1250</div>
+<small>کاربران ثبت‌شده</small>
+</div>
+
+<div class="card">
+📦 محصولات
+<div class="stat-number">348</div>
+<small>محصولات فعال</small>
+</div>
+
+<div class="card">
+🛒 سفارش‌ها
+<div class="stat-number">526</div>
+<small>سفارش‌های ثبت‌شده</small>
+</div>
+
+<div class="card">
+💰 درآمد
+<div class="stat-number">85,400</div>
+<small>واحد پولی</small>
+</div>
+
+</div>
+
+<div class="content-grid">
+
+<div class="card">
+<h3>آخرین کاربران</h3>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>نام</th>
+<th>ایمیل</th>
+<th>وضعیت</th>
+</tr>
+</thead>
+
+<tbody id="recentUsers">
+<tr>
+<td>علی احمدی</td>
+<td>ali@example.com</td>
+<td>فعال</td>
+</tr>
+<tr>
+<td>محمد رضایی</td>
+<td>mohammad@example.com</td>
+<td>فعال</td>
+</tr>
+<tr>
+<td>سارا محمدی</td>
+<td>sara@example.com</td>
+<td>غیرفعال</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<div class="card">
+<h3>وضعیت سیستم</h3>
+<p>🟢 سرور: فعال (نمایشی)</p>
+<p>🟢 پایگاه داده: آزمایشی</p>
+<p>🟢 سیستم مدیریت: فعال</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- کاربران -->
+
+<section id="users" class="panel-section">
+
+<h2>مدیریت کاربران</h2>
+
+<div class="card">
+
+<h3>افزودن کاربر</h3>
+
+<div class="form-group">
+<label>نام کاربر</label>
+<input id="newName" placeholder="نام و نام خانوادگی">
+</div>
+
+<div class="form-group">
+<label>ایمیل</label>
+<input id="newEmail" type="email" placeholder="ایمیل">
+</div>
+
+<button class="btn" onclick="addUser()">افزودن کاربر</button>
+
+</div>
+
+<div class="card">
+<h3>لیست کاربران</h3>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>نام</th>
+<th>ایمیل</th>
+<th>عملیات</th>
+</tr>
+</thead>
+
+<tbody id="userTable"></tbody>
+</table>
+</div>
+</div>
+
+</section>
+
+<!-- بخش‌های دیگر -->
+
+<section id="products" class="panel-section">
+<h2>مدیریت محصولات</h2>
+<div class="card">
+<h3>محصولات</h3>
+<p>مدیریت، ثبت و ویرایش محصولات در این بخش قرار می‌گیرد.</p>
+<button class="btn" onclick="notify('بخش افزودن محصول انتخاب شد')">افزودن محصول</button>
+</div>
+</section>
+
+<section id="orders" class="panel-section">
+<h2>مدیریت سفارشات</h2>
+<div class="card">
+<h3>سفارش‌های اخیر</h3>
+<p>در این قسمت سفارش‌ها را مدیریت کنید.</p>
+</div>
+</section>
+
+<section id="payments" class="panel-section">
+<h2>مدیریت پرداخت‌ها</h2>
+<div class="card">تاریخچه پرداخت‌ها و تراکنش‌ها</div>
+</section>
+
+<section id="articles" class="panel-section">
+<h2>مدیریت مقالات</h2>
+<div class="card">
+<input placeholder="عنوان مقاله">
+<textarea placeholder="متن مقاله"></textarea>
+<button class="btn" onclick="notify('مقاله به صورت آزمایشی ثبت شد')">ثبت مقاله</button>
+</div>
+</section>
+
+<section id="categories" class="panel-section">
+<h2>دسته‌بندی‌ها</h2>
+<div class="card">مدیریت دسته‌بندی محتوا</div>
+</section>
+
+<section id="comments" class="panel-section">
+<h2>مدیریت نظرات</h2>
+<div class="card">بررسی و مدیریت نظرات کاربران</div>
+</section>
+
+<section id="gallery" class="panel-section">
+<h2>گالری تصاویر</h2>
+<div class="card">
+<input type="file" accept="image/*" multiple>
+</div>
+</section>
+
+<section id="files" class="panel-section">
+<h2>مدیریت فایل‌ها</h2>
+<div class="card">
+<input type="file" multiple>
+</div>
+</section>
+
+<section id="messages" class="panel-section">
+<h2>پیام‌ها</h2>
+<div class="card">صندوق پیام‌های دریافتی</div>
+</section>
+
+<section id="notifications" class="panel-section">
+<h2>اعلان‌ها</h2>
+<div class="card">مدیریت اعلان‌های سیستم</div>
+</section>
+
+<section id="calendar" class="panel-section">
+<h2>تقویم</h2>
+<div class="card">
+<input type="date">
+</div>
+</section>
+
+<section id="notes" class="panel-section">
+<h2>یادداشت‌ها</h2>
+<div class="card">
+<textarea id="noteText" placeholder="یادداشت خود را بنویسید..."></textarea>
+<button class="btn" onclick="saveNote()">ذخیره یادداشت</button>
+</div>
+</section>
+
+<section id="calculator" class="panel-section">
+<h2>ماشین حساب</h2>
+<div class="card">
+<input id="calcInput" placeholder="مثلاً 10+20*2">
+<button class="btn" onclick="calculate()">محاسبه</button>
+<p id="calcResult"></p>
+</div>
+</section>
+
+<section id="reports" class="panel-section">
+<h2>گزارش‌ها</h2>
+<div class="card">
+<h3>گزارش کلی</h3>
+<p>تعداد کاربران: <span id="reportUsers">1250</span></p>
+<p>تعداد محصولات: 348</p>
+<p>تعداد سفارش‌ها: 526</p>
+</div>
+</section>
+
+<section id="permissions" class="panel-section">
+<h2>مدیریت دسترسی‌ها</h2>
+<div class="card">
+<label>سطح دسترسی:</label>
+<select>
+<option>مدیر کل</option>
+<option>مدیر</option>
+<option>ویرایشگر</option>
+<option>کاربر عادی</option>
+</select>
+</div>
+</section>
+
+<section id="security" class="panel-section">
+<h2>امنیت سیستم</h2>
+<div class="card">
+<p>وضعیت امنیت: تنظیمات نمایشی</p>
+<button class="btn" onclick="notify('بررسی امنیت آزمایشی انجام شد')">بررسی امنیت</button>
+</div>
+</section>
+
+<section id="settings" class="panel-section">
+<h2>تنظیمات پنل</h2>
+<div class="card">
+<h3>تنظیمات ظاهری</h3>
+<button class="btn" onclick="toggleDark()">تغییر حالت تاریک و روشن</button>
+</div>
+</section>
+
+<section id="profile" class="panel-section">
+<h2>پروفایل مدیر</h2>
+<div class="card">
+<p>نام: مدیر سیستم</p>
+<p>نقش: مدیر کل</p>
+<p>وضعیت: فعال</p>
+</div>
+</section>
+
+</main>
 </div>
 
 <script>
-  function changeColor(bg, text) {
-    document.documentElement.style.setProperty('--bg-color', bg);
-    document.documentElement.style.setProperty('--text-color', text);
-  }
+
+// جابه‌جایی بین صفحات
+function showPage(id,btn) {
+
+document.querySelectorAll('.panel-section').forEach(section=>{
+section.classList.remove('active');
+});
+
+document.getElementById(id).classList.add('active');
+
+document.querySelectorAll('.menu button').forEach(b=>{
+b.classList.remove('active');
+});
+
+btn.classList.add('active');
+
+document.getElementById('sidebar').classList.remove('open');
+
+}
+
+// منوی موبایل
+function toggleMenu() {
+document.getElementById('sidebar').classList.toggle('open');
+}
+
+// پوسته تاریک
+function toggleDark() {
+document.body.classList.toggle('dark');
+localStorage.setItem('darkMode',document.body.classList.contains('dark'));
+}
+
+if(localStorage.getItem('darkMode')==='true'){
+document.body.classList.add('dark');
+}
+
+// اعلان
+function notify(message) {
+alert(message);
+}
+
+// کاربران
+let users = [
+{name:'علی احمدی',email:'ali@example.com'},
+{name:'محمد رضایی',email:'mohammad@example.com'},
+{name:'سارا محمدی',email:'sara@example.com'}
+];
+
+function renderUsers(){
+
+let html='';
+
+users.forEach((user,index)=>{
+html+=`
+<tr>
+<td>${escapeHTML(user.name)}</td>
+<td>${escapeHTML(user.email)}</td>
+<td>
+<button class="btn danger" onclick="deleteUser(${index})">حذف</button>
+</td>
+</tr>`;
+});
+
+document.getElementById('userTable').innerHTML=html;
+
+document.getElementById('userCount').innerText=1250+users.length-3;
+document.getElementById('reportUsers').innerText=1250+users.length-3;
+
+}
+
+function addUser(){
+
+let name=document.getElementById('newName').value.trim();
+let email=document.getElementById('newEmail').value.trim();
+
+if(!name || !email){
+alert('لطفاً تمام فیلدها را تکمیل کنید');
+return;
+}
+
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+alert('ایمیل معتبر نیست');
+return;
+}
+
+users.push({name,email});
+
+document.getElementById('newName').value='';
+document.getElementById('newEmail').value='';
+
+renderUsers();
+
+}
+
+function deleteUser(index){
+
+if(confirm('آیا از حذف کاربر مطمئن هستید؟')){
+users.splice(index,1);
+renderUsers();
+}
+
+}
+
+// یادداشت
+function saveNote(){
+
+localStorage.setItem('myNote',document.getElementById('noteText').value);
+alert('یادداشت ذخیره شد');
+
+}
+
+document.getElementById('noteText').value=localStorage.getItem('myNote')||'';
+
+// ماشین حساب
+function calculate(){
+
+let expression=document.getElementById('calcInput').value;
+
+if(!/^[0-9+\-*/().\s]+$/.test(expression)){
+document.getElementById('calcResult').innerText='عبارت نامعتبر است';
+return;
+}
+
+try{
+let result=Function('"use strict";return ('+expression+')')();
+document.getElementById('calcResult').innerText='نتیجه: '+result;
+}catch{
+document.getElementById('calcResult').innerText='خطا در محاسبه';
+}
+
+}
+
+// جستجوی منو
+function searchPage(){
+
+let query=document.getElementById('search').value.trim().toLowerCase();
+
+document.querySelectorAll('.menu button').forEach(btn=>{
+btn.style.display=btn.innerText.toLowerCase().includes(query)?'block':'none';
+});
+
+}
+
+function escapeHTML(value){
+return String(value).replace(/[&<>"']/g,char=>({
+'&':'&amp;',
+'<':'&lt;',
+'>':'&gt;',
+'"':'&quot;',
+"'":'&#39;'
+})[char]);
+}
+
+renderUsers();
+
 </script>
 
 </body>

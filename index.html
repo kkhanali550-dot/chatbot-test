@@ -30,7 +30,6 @@
             100% { background-position: 0% 50%; }
         }
 
-        /* Settings Button */
         #settings-btn {
             position: absolute;
             top: 20px;
@@ -53,7 +52,6 @@
             transform: rotate(45deg);
         }
 
-        /* Settings Modal */
         #settings-modal {
             display: none;
             position: absolute;
@@ -135,10 +133,8 @@
 </head>
 <body>
 
-    <!-- دکمه تنظیمات -->
     <button id="settings-btn" title="Settings">⚙️</button>
 
-    <!-- پنل تنظیمات -->
     <div id="settings-modal">
         <h3>Settings</h3>
         <div class="setting-item">
@@ -173,49 +169,74 @@
     </div>
 
     <script>
-        // مدیریت باز و بسته شدن پنل
         const settingsBtn = document.getElementById('settings-btn');
         const settingsModal = document.getElementById('settings-modal');
 
         settingsBtn.addEventListener('click', () => {
-            if (settingsModal.style.display === 'block') {
-                settingsModal.style.display = 'none';
-            } else {
-                settingsModal.style.display = 'block';
-            }
+            settingsModal.style.display = settingsModal.style.display === 'block' ? 'none' : 'block';
         });
 
-        // بستن با کلیک خارج از پنل
         window.addEventListener('click', (event) => {
             if (!settingsBtn.contains(event.target) && !settingsModal.contains(event.target)) {
                 settingsModal.style.display = 'none';
             }
         });
 
-        // مدیریت تنظیمات و LocalStorage
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        function playBeep() {
+            if (localStorage.getItem('soundEnabled') === 'true') {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.frequency.value = 800;
+                gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.1);
+            }
+        }
+
         const soundToggle = document.getElementById('sound-toggle');
         const themeSpeed = document.getElementById('theme-speed');
 
-        // بارگذاری تنظیمات ذخیره شده
         window.addEventListener('load', () => {
             if (localStorage.getItem('soundEnabled') !== null) {
                 soundToggle.checked = localStorage.getItem('soundEnabled') === 'true';
             }
             if (localStorage.getItem('themeSpeed') !== null) {
                 themeSpeed.value = localStorage.getItem('themeSpeed');
+                applySpeed(themeSpeed.value);
             }
         });
 
-        // ذخیره تغییرات
         soundToggle.addEventListener('change', () => {
             localStorage.setItem('soundEnabled', soundToggle.checked);
+            playBeep();
         });
 
         themeSpeed.addEventListener('change', () => {
             localStorage.setItem('themeSpeed', themeSpeed.value);
+            applySpeed(themeSpeed.value);
         });
 
+        function applySpeed(speed) {
+            const body = document.body;
+            switch(speed) {
+                case 'slow':
+                    body.style.animationDuration = '15s';
+                    break;
+                case 'normal':
+                    body.style.animationDuration = '10s';
+                    break;
+                case 'fast':
+                    body.style.animationDuration = '5s';
+                    break;
+            }
+        }
+
         function showMessage() {
+            playBeep();
             alert("🎉 Thank you for visiting my website!");
         }
     </script>
